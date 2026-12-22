@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Результат оплати</title>
+<style>body { font: 16px/1.5 system-ui, sans-serif; max-width: 28rem; margin: 4rem auto; padding: 0 1rem; } button { font: inherit; padding: .6rem 1rem; margin: .25rem .5rem .25rem 0; cursor: pointer; } #msg { color: #b00020; min-height: 1.5rem; }</style></head>
+<body>
+  <h1 id="h" role="status">Перевіряємо оплату…</h1>
+  <p id="t"></p>
+  <p><a href="/">Назад</a></p>
+  <script>
+    // The buyer comes back here after success AND after a failure: this page only shows what the server knows.
+    const id = new URLSearchParams(location.search).get('order');
+    const say = (h, t) => { document.getElementById('h').textContent = h; document.getElementById('t').textContent = t; };
+    let left = 40;
+    (async function look() {
+      try {
+        const r = await fetch('/api/order?id=' + encodeURIComponent(id));
+        if (r.status === 404) return say('Замовлення не знайдено', '');
+        const o = await r.json();
+        if (o.paid) return say('Оплачено, дякуємо!', o.name + ', ' + (o.amount / 100).toFixed(2) + ' грн');
+        if (o.status === 'failure') return say('Оплата не пройшла', 'Гроші не списано. Спробуйте ще раз або іншою карткою.');
+        if (o.status === 'expired') return say('Час на оплату минув', 'Створіть замовлення ще раз.');
+      } catch { /* try again below */ }
+      if (--left > 0) setTimeout(look, 3000); else say('Банк ще обробляє оплату', 'Можна закрити сторінку: статус оновиться сам.');
+    })();
+  </script>
+</body>
+</html>

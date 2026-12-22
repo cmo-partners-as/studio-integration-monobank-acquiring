@@ -1,0 +1,28 @@
+{
+  "name": "monobank payments",
+  "description": "Take card, Apple Pay and Google Pay payments in hryvnia through monobank acquiring. Checks the bank's signature before it trusts a webhook. Refunds included.",
+  "runtime": "node",
+  "startup": "npm start",
+  "size": "small",
+  "database": false,
+  "mail": false,
+  "category": "Payments",
+  "author": "mhemrwq7",
+  "env": [
+    {
+      "name": "MONO_ACQUIRING_TOKEN",
+      "description": "The acquiring token from https://web.monobank.ua/ after acquiring is connected. Not the personal token from api.monobank.ua: that one can also read your own statement.",
+      "secret": true
+    },
+    {
+      "name": "PUBLIC_URL",
+      "description": "The public address of this app without a slash at the end, e.g. https://pay.yourcompany.ua. Buyers return here, and monobank sends webhooks here.",
+      "secret": false
+    }
+  ],
+  "asks": [
+    "Set my monobank acquiring token and deploy this",
+    "Keep the orders in my database instead of memory",
+    "Send the buyer an email when the order is paid"
+  ]
+}

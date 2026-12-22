@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Оплата через monobank</title>
+<style>body { font: 16px/1.5 system-ui, sans-serif; max-width: 28rem; margin: 4rem auto; padding: 0 1rem; } button { font: inherit; padding: .6rem 1rem; margin: .25rem .5rem .25rem 0; cursor: pointer; } #msg { color: #b00020; min-height: 1.5rem; }</style></head>
+<body>
+  <h1>Оплата через monobank</h1>
+  <p>З тестовим токеном гроші не списуються. Картка для тесту: 4242 4242 4242 4242, будь-яка дата й CVV.</p>
+  <button data-product="coffee">Кава, 1 грн</button>
+  <button data-product="course">Онлайн-курс, 499 грн</button>
+  <p id="msg" role="alert"></p>
+  <script>
+    document.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
+      const msg = document.getElementById('msg');
+      msg.textContent = ''; b.disabled = true;
+      try {
+        const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ product: b.dataset.product }) });
+        const j = await r.json();
+        if (!j.url) throw new Error();
+        location.href = j.url;
+      } catch { msg.textContent = 'Не вдалося відкрити оплату. Спробуйте ще раз.'; b.disabled = false; }
+    }));
+  </script>
+</body>
+</html>

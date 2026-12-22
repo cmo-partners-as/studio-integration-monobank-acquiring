@@ -1,0 +1,10 @@
+{
+  "slug": "monobank-acquiring",
+  "name": "monobank payments on your site",
+  "category": "payments",
+  "summary": "Take card, Apple Pay and Google Pay payments in hryvnia through monobank, with a checked webhook and refunds. Node.js.",
+  "usedIn": [],
+  "language": "Node.js",
+  "needs": ["MONO_ACQUIRING_TOKEN", "PUBLIC_URL"],
+  "deployable": true
+}

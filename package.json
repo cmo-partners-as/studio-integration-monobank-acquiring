@@ -1,0 +1,12 @@
+{
+  "name": "monobank-acquiring-example",
+  "version": "1.0.0",
+  "description": "Take card, Apple Pay and Google Pay payments in hryvnia through monobank acquiring. No framework, no dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/mono.test.js"
+  }
+}
